@@ -22,7 +22,8 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html dist/
-          cp -R assets blog css js dist/
+          cp -R assets blog css js admin dist/
+          cp _routes.json dist/
           rm -f 'dist/assets/images/work/Screenshot 2026-09-19 002715.png' dist/assets/images/logos/googlealerts.png
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
