@@ -14,7 +14,7 @@ button { font: inherit; cursor: pointer; background: none; border: none; }
   --border: #ded0b4;
   --text: #201b14;
   --text-muted: #6f6252;
-  --accent: #c7431e;
+  --accent: #b63c1b;
   --accent-dark: #a9371a;
   --accent-ink: #fff6ee;
   --header-bg: rgba(250, 246, 239, 0.92);
@@ -94,19 +94,20 @@ body {
 }
 
 /* ---------- Scroll reveal ---------- */
-.reveal {
+.js .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-.reveal.in-view {
+.js .reveal.in-view {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { transform: none; transition: opacity 0.4s ease; }
 }
 
 /* ---------- Buttons ---------- */
@@ -217,7 +218,7 @@ body {
 
 .nav-count {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   margin-left: 3px;
 }
@@ -251,19 +252,34 @@ body {
     background: var(--header-bg);
     backdrop-filter: blur(6px);
     border-top: 1px solid var(--border);
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    padding-bottom: env(safe-area-inset-bottom);
   }
-
-  .bottom-nav::-webkit-scrollbar { display: none; }
 
   .bottom-nav-inner {
     display: flex;
-    gap: 4px;
-    padding: 10px 14px;
-    min-width: max-content;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 4px;
   }
+
+  .bottom-nav-links {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-right: 20px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .bottom-nav-links::-webkit-scrollbar { display: none; }
+
+  .bottom-nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  .bottom-nav a.bottom-nav-cta { flex: 0 0 auto; min-height: 40px; display: inline-flex; align-items: center; }
 
   .bottom-nav a {
     flex: 0 0 auto;
@@ -710,6 +726,11 @@ body {
   border-radius: 3px;
 }
 
+/* Monochrome black marks need inverting to stay legible on the dark theme */
+:root[data-theme="dark"] .skill-chip-logo img[src$="codex.svg"] {
+  filter: invert(1);
+}
+
 .stack-note {
   margin-top: 32px;
   font-family: var(--font-mono);
@@ -801,9 +822,9 @@ body {
 
 .fit-card {
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
+  border-top-color: var(--accent);
   border-radius: var(--radius);
-  padding: 14px 12px;
+  padding: 16px 14px;
   background: var(--bg);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -817,14 +838,14 @@ body {
   font-family: var(--font-display);
   font-size: 0.88rem;
   font-weight: 600;
-  margin-bottom: 4px;
-  line-height: 1.25;
+  margin-bottom: 6px;
+  line-height: 1.3;
 }
 
 .fit-card p {
   color: var(--text-muted);
-  font-size: 0.74rem;
-  line-height: 1.45;
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 /* ---------- Work / Case studies ---------- */
@@ -885,7 +906,7 @@ body {
 
 .work-block-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   color: var(--text-muted);
   letter-spacing: 0.04em;
@@ -915,7 +936,7 @@ body {
 .work-tools-label {
   width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   color: var(--text-muted);
   letter-spacing: 0.04em;
@@ -931,7 +952,7 @@ body {
   border-radius: var(--radius-full);
   background: var(--bg-elevated);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
@@ -959,7 +980,7 @@ body {
   color: var(--accent-ink);
   border-radius: var(--radius-full);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -1070,6 +1091,7 @@ body {
 
 /* ---------- Case study modal ---------- */
 .case-modal {
+  margin: auto;
   border: none;
   border-radius: var(--radius);
   padding: 0;
@@ -1267,7 +1289,7 @@ body {
 
 .review-tag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   padding: 4px 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
@@ -1334,6 +1356,17 @@ body {
 }
 
 .form-field textarea { resize: vertical; min-height: 120px; }
+
+.form-status {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  display: none;
+}
+
+.form-status:not(:empty) { display: block; }
+.form-status.is-success { color: var(--accent-dark); }
+.form-status.is-error { color: #c0392b; }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -1426,7 +1459,7 @@ body {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   max-width: 800px;
 }
 
@@ -1521,4 +1554,163 @@ body {
   .fit-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .hero h1 { font-size: 1.85rem; }
   .flow-step { padding: 18px 10px; }
+}
+
+/* ==========================================================
+   Motion system
+   One authored moment (the hero pipeline), plus quiet feedback.
+   ========================================================== */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Themed browser surfaces */
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+html { scroll-behavior: smooth; }
+
+/* ---- Hero intro: content rises out of a mask, the frame fans out ---- */
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(14px); clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes frameSettle {
+  from { opacity: 0; transform: rotate(0deg) translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: rotate(2deg); }
+}
+@keyframes frameFan {
+  from { transform: rotate(0deg); opacity: 0; }
+  to   { transform: rotate(-4deg); opacity: 1; }
+}
+
+.js .hero-intro .reveal { opacity: 1; transform: none; transition: none; }
+.js .hero-intro .eyebrow,
+.js .hero-intro h1,
+.js .hero-intro .hero-tags,
+.js .hero-intro .hero-tagline,
+.js .hero-intro .hero-cta {
+  animation: heroRise 0.8s var(--ease-out) both;
+}
+.js .hero-intro .eyebrow { animation-delay: 0.05s; }
+.js .hero-intro h1 { animation-delay: 0.15s; }
+.js .hero-intro .hero-tags { animation-delay: 0.35s; }
+.js .hero-intro .hero-tagline { animation-delay: 0.45s; }
+.js .hero-intro .hero-cta { animation-delay: 0.6s; }
+.js .hero-intro .hero-photo-frame { animation: frameSettle 0.9s var(--ease-out) 0.25s both; }
+.js .hero-intro .hero-photo-frame::before { animation: frameFan 0.9s var(--ease-out) 0.55s both; }
+.js .hero-intro .hero-photo-tag { animation: heroFade 0.6s ease 0.9s both; }
+
+/* ---- Focal moment: a signal travels the pipeline, the customer converts ---- */
+.pipe-stage {
+  color: var(--text);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  padding-bottom: 1px;
+}
+.pipe-final { font-weight: 600; }
+.pipe-arrow { display: inline-block; color: var(--text-muted); }
+
+@keyframes stageLit {
+  0%   { background-size: 0% 2px; color: var(--text); }
+  45%  { background-size: 100% 2px; color: var(--accent-dark); }
+  100% { background-size: 100% 0px; color: var(--text); }
+}
+@keyframes stageConvert {
+  from { background-size: 0% 2px; }
+  to   { background-size: 100% 2px; color: var(--accent-dark); }
+}
+@keyframes arrowNudge {
+  0%, 100% { transform: none; color: var(--text-muted); }
+  50% { transform: translateX(3px); color: var(--accent); }
+}
+.js .hero-intro .pipe-stage { animation: stageLit 0.7s var(--ease-in-out) both; }
+.js .hero-intro .pipe-arrow { animation: arrowNudge 0.45s var(--ease-out) both; }
+.js .hero-intro .pipe-stage:nth-of-type(1) { animation-delay: 1.0s; }
+.js .hero-intro .pipe-arrow:nth-of-type(2) { animation-delay: 1.35s; }
+.js .hero-intro .pipe-stage:nth-of-type(3) { animation-delay: 1.5s; }
+.js .hero-intro .pipe-arrow:nth-of-type(4) { animation-delay: 1.85s; }
+.js .hero-intro .pipe-stage:nth-of-type(5) { animation-delay: 2.0s; }
+.js .hero-intro .pipe-arrow:nth-of-type(6) { animation-delay: 2.35s; }
+.js .hero-intro .pipe-final { animation: stageConvert 0.6s var(--ease-out) 2.5s both; }
+
+/* ---- Toolstack chips cascade in once their group arrives ---- */
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+.js .skill-group.in-view .skill-chip {
+  animation: chipIn 0.45s var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i, 0) * 40ms);
+}
+
+/* ---- Feedback ---- */
+.btn:active,
+.bottom-nav-cta:active,
+.work-expand-btn:active,
+.work-media-nav:active { transform: scale(0.97); transition-duration: 0.08s; }
+
+@keyframes iconSpin {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  to   { opacity: 1; transform: none; }
+}
+.theme-toggle svg { animation: iconSpin 0.4s var(--ease-out); }
+
+/* Carousel slides crossfade in */
+@keyframes slideIn {
+  from { opacity: 0; transform: scale(1.015); }
+  to   { opacity: 1; transform: none; }
+}
+.work-media img.is-active { animation: slideIn 0.35s var(--ease-out); }
+.work-media-dot { transition: background 0.2s ease, transform 0.2s var(--ease-out); }
+.work-media-dot.is-active { transform: scale(1.25); }
+
+/* Case study modal opens with depth; closes instantly */
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+.case-modal[open] { animation: modalIn 0.4s var(--ease-out); }
+.case-modal[open]::backdrop { animation: backdropIn 0.3s ease; }
+
+/* Form status arrives instead of popping */
+@keyframes statusIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+.form-status.is-success,
+.form-status.is-error { animation: statusIn 0.3s var(--ease-out); }
+button[aria-busy="true"] { cursor: progress; opacity: 0.85; }
+
+/* Process loop runs only while visible */
+.flow-diagram:not(.is-playing) .flow-step,
+.flow-diagram:not(.is-playing) .flow-arrow { animation-play-state: paused; }
+
+/* ---- Reduced motion: keep state and color, drop travel ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .hero-intro .eyebrow,
+  .js .hero-intro h1,
+  .js .hero-intro .hero-tags,
+  .js .hero-intro .hero-tagline,
+  .js .hero-intro .hero-cta,
+  .js .hero-intro .hero-photo-tag { animation: heroFade 0.4s ease both; }
+  .js .hero-intro .hero-photo-frame,
+  .js .hero-intro .hero-photo-frame::before { animation: none; }
+  .js .hero-intro .pipe-stage,
+  .js .hero-intro .pipe-arrow { animation: none; }
+  .js .hero-intro .pipe-final { animation: stageConvert 0.01s linear 0.4s both; }
+  .js .skill-group.in-view .skill-chip { animation: heroFade 0.3s ease both; }
+  .theme-toggle svg,
+  .work-media img.is-active,
+  .case-modal[open] { animation: heroFade 0.2s ease; }
+  .btn:active, .bottom-nav-cta:active, .work-expand-btn:active, .work-media-nav:active { transform: none; }
 }
