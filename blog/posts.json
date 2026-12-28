@@ -1,0 +1,26 @@
+[
+  {
+    "path": "blog/post-outbound-systems-breaking-point.html",
+    "title": "Why Most Outbound Systems Break at 10,000 Contacts",
+    "category": "Outbound",
+    "summary": "[PLACEHOLDER: excerpt] The volume isn't the problem — the handoffs between tools are. Here's where outbound stacks actually fail as they scale.",
+    "date": "",
+    "legacy": true
+  },
+  {
+    "path": "blog/post-clay-hubspot-enrichment-stack.html",
+    "title": "Clay + HubSpot: A Lead Enrichment Stack That Doesn't Fall Over",
+    "category": "Enrichment",
+    "summary": "[PLACEHOLDER: excerpt] A practical breakdown of the enrichment-to-CRM pipeline I build for clients, and the failure points most teams miss.",
+    "date": "",
+    "legacy": true
+  },
+  {
+    "path": "blog/post-automation-vs-gtm-system.html",
+    "title": "The Difference Between a Marketing Automation and a GTM System",
+    "category": "Strategy",
+    "summary": "[PLACEHOLDER: excerpt] Most \"automations\" just move activity faster. A GTM system changes what happens to revenue. Here's the distinction.",
+    "date": "",
+    "legacy": true
+  }
+]

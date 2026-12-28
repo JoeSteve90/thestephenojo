@@ -1,0 +1,33 @@
+name: Deploy portfolio to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v6
+      - name: Prepare website files
+        run: |
+          mkdir -p dist
+          cp index.html 404.html favicon.svg dist/
+          cp -R assets blog css js admin dist/
+          cp _routes.json dist/
+          rm -f 'dist/assets/images/work/Screenshot 2026-09-19 002715.png' dist/assets/images/logos/googlealerts.png
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=stephen-ojo-portfolio-preview --branch=main
