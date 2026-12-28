@@ -22,6 +22,22 @@ if (themeToggle) {
 
 /* ---------- Current section in nav ---------- */
 const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .bottom-nav a[href^="#"]'));
+
+// The raspberry dot sits under the section you are in
+const navBar = document.querySelector('.nav');
+const navDot = document.createElement('span');
+navDot.className = 'nav-dot';
+if (navBar) navBar.append(navDot);
+function moveNavDot() {
+  const a = document.querySelector('.nav-links a[aria-current]');
+  if (!a || !a.offsetParent) { navDot.style.opacity = 0; return; }
+  const x = a.getBoundingClientRect().left - navBar.getBoundingClientRect().left + a.offsetWidth / 2 - 4;
+  navDot.style.transform = `translateX(${x}px)`;
+  navDot.style.opacity = 1;
+}
+window.addEventListener('resize', moveNavDot);
+if (document.fonts) document.fonts.ready.then(moveNavDot);
+
 const sectionIds = [...new Set(navLinks.map((a) => a.getAttribute('href').slice(1)))];
 const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
@@ -35,10 +51,13 @@ if ('IntersectionObserver' in window && sections.length) {
           if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
           else a.removeAttribute('aria-current');
         });
+        moveNavDot();
       });
     },
     { rootMargin: '-40% 0px -55% 0px' }
   );
+  const heroTop = document.getElementById('top');
+  if (heroTop) spy.observe(heroTop); // clears the dot while the hero is on screen
   sections.forEach((s) => spy.observe(s));
 }
 
@@ -57,7 +76,11 @@ document.querySelectorAll('.media').forEach((media) => {
   }
 
   media.querySelectorAll('[data-media]').forEach((btn) => {
-    btn.addEventListener('click', () => show(index + (btn.dataset.media === 'next' ? 1 : -1)));
+    btn.addEventListener('click', () => {
+      const step = btn.dataset.media === 'next' ? 1 : -1;
+      media.dataset.dir = step; // tells the CSS which side the next screenshot enters from
+      show(index + step);
+    });
   });
 
   if (slides.length < 2) {

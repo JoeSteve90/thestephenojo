@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stephen Ojo, GTM engineer and marketing automation specialist</title>
   <meta name="description" content="Stephen Ojo builds the systems that find, nurture and convert customers: sales funnels, lead generation, cold outbound, CRM automation and AI workflows, connected end to end." />
-  <meta name="theme-color" content="#F5F7F9" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0D1319" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#EEF3F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B1424" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://thestephenojo.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thestephenojo.com/" />
@@ -29,12 +29,11 @@
         var stored = localStorage.getItem('theme');
         var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
       } catch (e) {}
     })();
   </script>
-
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/overpass-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -45,11 +44,11 @@
       <a href="#top" class="logo">Stephen Ojo</a>
 
       <ul class="nav-links">
-        <li><a href="#work">Work <span class="nav-count">9</span></a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
         <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -64,49 +63,107 @@
 
   <main id="main">
 
-    <!-- Hero -->
+    <!-- Hero: an example outbound run. js/motion.js moves the leads and writes the log. -->
     <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>I build the systems that find, nurture and convert <span class="merge">your customers</span>.</h1>
-          <p class="hero-lede">Sales funnels, lead generation, cold outbound, CRM automation and AI, wired together so a prospect moves from first touch to lead, to qualified opportunity, to customer without anyone pushing it along by hand.</p>
-          <div class="btn-row">
-            <a href="https://calendly.com/officialstephenojo/30min" target="_blank" rel="noopener" class="btn btn-primary">Book a 30-minute call</a>
-            <a href="#work" class="btn btn-secondary">See what I’ve built</a>
+      <div class="hero-panel">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <h1><span class="line"><span>I build the system</span></span> <span class="line"><span>that turns cold leads</span></span> <span class="line"><span>into booked calls.</span></span></h1>
+            <p class="hero-lede">I’m Stephen Ojo, a GTM engineer. I connect lead generation, outbound, CRM and AI so prospects move to the next step without anyone pushing them there.</p>
+            <div class="btn-row">
+              <a href="https://calendly.com/officialstephenojo/30min" target="_blank" rel="noopener" class="btn btn-primary">Book a 30-minute call</a>
+              <a href="#work" class="btn btn-secondary">See what I’ve built</a>
+            </div>
           </div>
-
-          <dl class="ledger" aria-label="Recent results">
-            <div class="ledger-row">
-              <dt class="ledger-figure">30%</dt>
-              <dd class="ledger-text"><strong>booking rate</strong> from company directors contacted by an automated distressed-property outbound system</dd>
-            </div>
-            <div class="ledger-row">
-              <dt class="ledger-figure">89%</dt>
-              <dd class="ledger-text"><strong>contract completion</strong>, up from about 65%, after automating an accounting firm’s onboarding</dd>
-            </div>
-            <div class="ledger-row">
-              <dt class="ledger-figure">14</dt>
-              <dd class="ledger-text"><strong>meetings booked</strong> in the first three weeks of a B2B SaaS outbound launch</dd>
-            </div>
-          </dl>
+          <div class="runlog" aria-hidden="true">
+            <p class="runlog-title">Example run, sample leads</p>
+            <ol class="runlog-lines" id="runlog">
+              <li><b>Lead 1</b><span>new sales role posted</span></li>
+              <li><b>Lead 1</b><span>work email found</span></li>
+              <li><b>Lead 1</b><span>fit check passed</span></li>
+              <li><b>Lead 1</b><span>email sent</span></li>
+              <li><b>Lead 2</b><span>not a fit, reason logged</span></li>
+              <li><b>Lead 1</b><span>replied, follow-ups off</span></li>
+              <li><b>Lead 1</b><span>call booked</span></li>
+            </ol>
+          </div>
         </div>
+        <div class="scene" id="scene">
+          <svg viewBox="0 0 1240 340" role="img" aria-label="Drawing of an outbound system: leads leave a job board, are enriched, pass or fail a fit check, go out by email, LinkedIn or phone, reply, and land in a calendar as booked calls.">
+            <g class="track">
+              <path pathLength="1" d="M170 190H600"/><path pathLength="1" d="M515 190V290"/>
+              <path pathLength="1" d="M600 190C650 190 640 95 700 95H790C850 95 840 190 890 190"/>
+              <path pathLength="1" d="M600 190H890"/>
+              <path pathLength="1" d="M600 190C650 190 640 285 700 285H790C850 285 840 190 890 190"/>
+              <path pathLength="1" d="M890 190H1090"/>
+            </g>
+            <g id="leads"></g>
+            <g class="obj" id="o-board"><path class="thin" d="M60 262l-14 40M140 262l14 40"/><rect x="30" y="112" width="140" height="150" rx="6"/><path d="M30 142H170"/><g class="rows"><path d="M46 164h84"/><path d="M46 188h60"/><path d="M46 212h96"/><path d="M46 236h72"/></g><circle class="fillink" cx="46" cy="127" r="3"/><circle class="fillink" cx="58" cy="127" r="3"/></g>
+            <g class="obj" id="o-enrich"><path class="thin" d="M306 250v24M384 250v24"/><rect x="288" y="130" width="114" height="120" rx="14"/><circle cx="345" cy="190" r="36"/><g class="spin"><path d="M345 160v60M319 175l52 30M319 205l52-30"/><circle class="fillbg" cx="345" cy="190" r="12"/></g><path d="M330 130v-16h30v16"/></g>
+            <g class="obj" id="o-gate"><rect x="530" y="118" width="26" height="30" rx="4"/><g class="arm"><path class="thick" d="M543 148v84"/><path class="stripe" d="M543 168v10M543 192v10M543 216v10"/></g></g>
+            <g class="obj" id="o-tray"><path d="M476 292v26h78v-26"/><path d="M476 304h78"/></g>
+            <g class="obj" id="o-email"><rect x="710" y="70" width="72" height="50" rx="5"/><path d="M710 76l36 26 36-26"/></g>
+            <g class="obj" id="o-linkedin"><rect x="710" y="165" width="72" height="50" rx="5"/><circle cx="730" cy="184" r="7"/><path d="M718 206c2-9 22-9 24 0M752 182h20M752 196h14"/></g>
+            <g class="obj" id="o-phone"><rect x="726" y="250" width="40" height="70" rx="7"/><path d="M740 260h12M736 304h20"/></g>
+            <g class="obj" id="o-reply"><path d="M935 226v-42a22 22 0 0 1 22-22h48a22 22 0 0 1 22 22v42z"/><path d="M935 226h44v-42a22 22 0 0 0-22-22"/><path class="thin" d="M981 226v60"/><g class="flag"><path d="M1008 190v-44"/><path class="fillbg" d="M1008 146h20v14h-20z"/></g></g>
+            <g class="obj" id="o-cal"><rect x="1090" y="96" width="130" height="176" rx="8"/><path d="M1090 132H1220M1118 86v20M1192 86v20"/><g id="cells"></g></g>
+            <g class="labels"><text x="100" y="328">Hiring signal</text><text x="345" y="300">Enrich</text><text x="543" y="104">Fit check</text><text x="462" y="312" text-anchor="end">Not a fit</text><text x="746" y="56">Email</text><text x="746" y="151">LinkedIn</text><text x="746" y="339">Call</text><text x="981" y="312">Reply</text><text x="1155" y="300">Booked call</text></g>
+          </svg>
+        </div>
+        <button type="button" class="scene-toggle" id="sceneToggle" hidden>Pause animation</button>
+      </div>
+    </section>
 
-        <figure class="hero-figure">
-          <img src="assets/images/EkvkGUKz.jpg" width="617" height="1000" alt="Portrait of Stephen Ojo" fetchpriority="high" />
-          <figcaption class="caption">Remote GTM engineer and marketing automation specialist.</figcaption>
-        </figure>
+    <!-- Results -->
+    <section id="results" class="section results-section">
+      <div class="container">
+        <h2 class="section-title">What the systems did for clients</h2>
+        <div class="results">
+          <div class="res res--wide" data-inview>
+            <p class="res-fig" data-count="89" data-suffix="%">89%</p>
+            <div class="gauge" aria-hidden="true"><span class="gauge-from"></span><span class="gauge-gain"></span><i class="gauge-dot"></i></div>
+            <p>of an accounting firm’s contracts completed, up from about 65%, after I automated client onboarding.</p>
+          </div>
+          <div class="res" data-inview>
+            <p class="res-fig" data-count="30" data-suffix="%">30%</p>
+            <div class="dots" aria-hidden="true"><i style="--i:0" class=on></i><i style="--i:1" class=on></i><i style="--i:2" class=on></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div>
+            <p>of the UK company directors contacted booked a call through a distressed-property system.</p>
+          </div>
+          <div class="res" data-inview>
+            <p class="res-fig" data-count="14">14</p>
+            <div class="dots" aria-hidden="true"><i style="--i:0" class=on></i><i style="--i:1" class=on></i><i style="--i:2" class=on></i><i style="--i:3" class=on></i><i style="--i:4" class=on></i><i style="--i:5" class=on></i><i style="--i:6" class=on></i><i style="--i:7" class=on></i><i style="--i:8" class=on></i><i style="--i:9" class=on></i><i style="--i:10" class=on></i><i style="--i:11" class=on></i><i style="--i:12" class=on></i><i style="--i:13" class=on></i></div>
+            <p>meetings booked in the first three weeks of a B2B SaaS outbound launch.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Work -->
-    <section id="work" class="section section--surface">
+    <section id="work" class="section">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Systems I’ve built for clients</h2>
-          <p class="section-intro">Five builds in depth, with screenshots from the real tools, then four smaller ones.</p>
+          <p class="section-intro">Five builds with screenshots from the real tools, then four smaller ones.</p>
         </div>
-
-        <article class="case">
+        <div class="cases">
+        <article class="case case--1">
+          <div class="case-body">
+            <h3>Self-running outbound for a US advisory firm</h3>
+            <p>Every run had to be started by hand, and nobody could see where prospects dropped out.</p>
+            <p>I rebuilt it so sourcing runs every weekday, AI qualifies the owners, and outreach goes out by email, LinkedIn and call tasks. A clear reply stops every channel within about a minute.</p>
+            <p class="case-result"><strong>Live</strong>, with a final phone-sourcing and calling upgrade in progress.</p>
+            <ul class="tools" aria-label="Built with">
+              <li><img src="assets/images/logos/n8n.svg" width="16" height="16" alt="" />n8n</li>
+              <li><img src="assets/images/logos/hubspot.svg" width="16" height="16" alt="" />HubSpot</li>
+              <li>People Data Labs</li>
+              <li>FullEnrich</li>
+              <li><img src="assets/images/logos/instantly.png" width="16" height="16" alt="" />Instantly</li>
+              <li><img src="assets/images/logos/heyreach.png" width="16" height="16" alt="" />HeyReach</li>
+              <li>Google Places</li>
+              <li><img src="assets/images/logos/claude.svg" width="16" height="16" alt="" />Claude</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-modal="modal-outbound" aria-label="Read the case study: Self-running outbound for a US advisory firm">Read the case study</button>
+          </div>
           <div class="case-media media">
             <div class="media-frame">
               <img src="assets/images/work/outbound-01-workflow-canvas.png" width="1220" height="620" loading="lazy" alt="n8n workflow canvas for reply handling: one trigger branching into separate stop paths for email, call tasks and LinkedIn" class="is-active" />
@@ -121,34 +178,23 @@
               <span class="media-count" aria-live="polite">1 of 5</span>
             </div>
           </div>
-          <div class="case-body">
-            <p class="caption">Business advisory, US</p>
-            <h3>Self-running outbound system for a US business advisory firm</h3>
-            <p class="case-client">GTM engineer: audit, rebuild, ongoing improvements</p>
-            <div class="case-copy">
-              <p><span class="lead-in">Problem.</span> The firm had an outbound system built across n8n, HubSpot and several data tools, but every run had to be started by hand, there was no visibility into where prospects dropped out, and enrichment results could be lost silently.</p>
-              <p><span class="lead-in">What I built.</span> I audited the whole system from logs and data, then rebuilt it in milestones. Sourcing now runs every weekday with no manual start, owners are qualified by AI and routed by state, and outreach runs across email, LinkedIn and prioritised call tasks in HubSpot. Every reply is classified by AI, a clear answer stops every channel within about a minute, and every record that stops is logged with its reason.</p>
-            </div>
-            <p class="result result--status">live, with a final phone-sourcing and calling upgrade in progress.</p>
-            <ul class="tools" aria-label="Built with">
-              <li><img src="assets/images/logos/n8n.svg" width="16" height="16" alt="" />n8n</li>
-              <li><img src="assets/images/logos/hubspot.svg" width="16" height="16" alt="" />HubSpot</li>
-              <li>People Data Labs</li>
-              <li>FullEnrich</li>
-              <li><img src="assets/images/logos/instantly.png" width="16" height="16" alt="" />Instantly</li>
-              <li><img src="assets/images/logos/heyreach.png" width="16" height="16" alt="" />HeyReach</li>
-              <li>Google Places</li>
-              <li><img src="assets/images/logos/claude.svg" width="16" height="16" alt="" />Claude</li>
-            </ul>
-            <button type="button" class="btn btn-secondary" data-open-modal="modal-outbound">Read the case study</button>
-          </div>
         </article>
 
-        <article class="case">
+        <article class="case case--2">
+          <div class="case-body">
+            <h3>AI Edge: a grant-funded course funnel</h3>
+            <p>Visitors who missed the grant assumed the training was one more expensive course, and left.</p>
+            <p>I led with the funding, then built the strategy, copy, design and follow-up in GoHighLevel, with a lead form wherever a visitor might be ready.</p>
+            <p class="case-result"><strong>Launch-ready</strong>, with no outside developer or designer.</p>
+            <ul class="tools" aria-label="Built with">
+              <li><img src="assets/images/logos/gohighlevel.png" width="16" height="16" alt="" />GoHighLevel</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-modal="modal-ai-edge" aria-label="Read the case study: AI Edge: a grant-funded course funnel">Read the case study, with video</button>
+          </div>
           <div class="case-media media">
             <div class="media-frame">
-              <img src="assets/images/work/ai-edge-home.png" width="1920" height="6265" loading="lazy" alt="AI Edge funnel home page" class="is-active" />
-              <img src="assets/images/work/ai-edge-training.png" width="1920" height="6713" loading="lazy" alt="AI Edge page titled ‘Why most AI training fails’" />
+              <img src="assets/images/work/ai-edge-home.webp" width="1200" height="3916" loading="lazy" alt="AI Edge funnel home page" class="is-active" />
+              <img src="assets/images/work/ai-edge-training.webp" width="1200" height="4196" loading="lazy" alt="AI Edge page titled ‘Why most AI training fails’" />
             </div>
             <div class="media-controls">
               <button type="button" class="media-btn" data-media="prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -156,23 +202,20 @@
               <span class="media-count" aria-live="polite">1 of 2</span>
             </div>
           </div>
-          <div class="case-body">
-            <p class="caption">AI literacy training, EdTech</p>
-            <h3>Grant-funded lead-gen funnel for a BC career college</h3>
-            <p class="case-client">AI Edge</p>
-            <div class="case-copy">
-              <p><span class="lead-in">Problem.</span> The program is funded by the BC Employer Training Grant, and grant-funded training converts very differently from a paid course. If visitors didn’t see the funding straight away, most would leave assuming it cost money out of pocket.</p>
-              <p><span class="lead-in">What I built.</span> A GoHighLevel funnel, end to end: strategy, copy, design and automation. The hero leads with the grant so cost objections are handled before anyone scrolls, followed by the program outline, testimonials, FAQs split between program and funding questions, and an embedded lead form reachable from every point a visitor might be ready.</p>
-            </div>
-            <p class="result">a launch-ready funnel delivered end to end, with no outside developer or designer.</p>
-            <ul class="tools" aria-label="Built with">
-              <li><img src="assets/images/logos/gohighlevel.png" width="16" height="16" alt="" />GoHighLevel</li>
-            </ul>
-            <button type="button" class="btn btn-secondary" data-open-modal="modal-ai-edge">Read the case study, with video</button>
-          </div>
         </article>
 
-        <article class="case">
+        <article class="case case--3">
+          <div class="case-body">
+            <h3>Tektonic Talent: finding mining executives</h3>
+            <p>Mining leaders often live far from the sites they run, so filtering by location gave unreliable lists.</p>
+            <p>I built a Clay scoring system that judges relevance mine by mine and only spends enrichment credits on people who pass.</p>
+            <p class="case-result"><strong>Proven in two countries</strong> without a rebuild, and it led to a second project.</p>
+            <ul class="tools" aria-label="Built with">
+              <li><img src="assets/images/logos/clay.png" width="16" height="16" alt="" />Clay</li>
+              <li><img src="assets/images/logos/googlesheets.svg" width="16" height="16" alt="" />Google Sheets</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-modal="modal-tektonic-1" aria-label="Read the case study: Tektonic Talent: finding mining executives">Read the case study</button>
+          </div>
           <div class="case-media media">
             <div class="media-frame">
               <img src="assets/images/work/tektonic-clay-table.png" width="1917" height="765" loading="lazy" alt="Clay table showing the mining prospect scoring template" class="is-active" />
@@ -184,24 +227,25 @@
               <span class="media-count" aria-live="polite">1 of 2</span>
             </div>
           </div>
-          <div class="case-body">
-            <p class="caption">Executive search, mining and energy</p>
-            <h3>Executive search lead-sourcing system</h3>
-            <p class="case-client">Tektonic Talent</p>
-            <div class="case-copy">
-              <p><span class="lead-in">Problem.</span> Mining executives are often fly-in-fly-out or expat workers, so filtering by company or home location produced unreliable lists. The client needed to find people genuinely responsible for a target country without spending enrichment credits on the wrong contacts.</p>
-              <p><span class="lead-in">What I built.</span> A phase-gated scoring system in Clay that judges relevance asset by asset, not company by company. It labels head-office versus site staff, dedupes records and only enriches contacts once they pass. One swappable country template, proven across two countries without a rebuild.</p>
-            </div>
-            <p class="result">a tested template that led straight into a Phase 2 CRM automation engagement.</p>
-            <ul class="tools" aria-label="Built with">
-              <li><img src="assets/images/logos/clay.png" width="16" height="16" alt="" />Clay</li>
-              <li><img src="assets/images/logos/googlesheets.svg" width="16" height="16" alt="" />Google Sheets</li>
-            </ul>
-            <button type="button" class="btn btn-secondary" data-open-modal="modal-tektonic-1">Read the case study</button>
-          </div>
         </article>
 
-        <article class="case">
+        <article class="case case--4">
+          <div class="case-body">
+            <h3>Tektonic Talent: CRM and outreach pipeline</h3>
+            <p>The client wanted full automation that would never overwrite a person’s edits in the CRM.</p>
+            <p>Clay, n8n, RecruitCRM and Smartlead now work as one pipeline. AI checks each contact, a lock protects manual edits, and real company news triggers fresh research.</p>
+            <p class="case-result"><strong>1,581 contacts</strong> across 608 companies, ready for outreach.</p>
+            <ul class="tools" aria-label="Built with">
+              <li><img src="assets/images/logos/clay.png" width="16" height="16" alt="" />Clay</li>
+              <li><img src="assets/images/logos/n8n.svg" width="16" height="16" alt="" />n8n</li>
+              <li><img src="assets/images/logos/recruitcrm.png" width="16" height="16" alt="" />RecruitCRM</li>
+              <li><img src="assets/images/logos/smartlead.png" width="16" height="16" alt="" />Smartlead</li>
+              <li><img src="assets/images/logos/googlesheets.svg" width="16" height="16" alt="" />Google Sheets</li>
+              <li><img src="assets/images/logos/googleworkspace.png" width="16" height="16" alt="" />Google Workspace</li>
+              <li>Google Alerts</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-modal="modal-tektonic-2" aria-label="Read the case study: Tektonic Talent: CRM and outreach pipeline">Read the case study</button>
+          </div>
           <div class="case-media media">
             <div class="media-frame">
               <img src="assets/images/work/tektonic-n8n-overview.png" width="1917" height="877" loading="lazy" alt="n8n workflow overview for the Tektonic pipeline" class="is-active" />
@@ -218,29 +262,21 @@
               <span class="media-count" aria-live="polite">1 of 7</span>
             </div>
           </div>
-          <div class="case-body">
-            <p class="caption">Executive search, mining and energy</p>
-            <h3>CRM automation and outreach pipeline</h3>
-            <p class="case-client">Tektonic Talent</p>
-            <div class="case-copy">
-              <p><span class="lead-in">Problem.</span> After Phase 1, the client needed a fully automated pipeline: source leads, keep the CRM as the single source of truth, sync email engagement back into it, and never let automation overwrite a human’s edits.</p>
-              <p><span class="lead-in">What I built.</span> Clay → Google Sheets → n8n → RecruitCRM → n8n → Smartlead, with a sync lock that protects manual edits. A PASS/FAIL AI classifier judges country relevance from evidence in each contact’s own profile, feeding a cold email engine that cites the single most relevant asset. An 8–12 week nurture and a Google Alerts event monitor trigger fresh research only when something real happens.</p>
-            </div>
-            <p class="result">1,581 contacts across 608 companies, ready for live outreach on a country-agnostic architecture.</p>
-            <ul class="tools" aria-label="Built with">
-              <li><img src="assets/images/logos/clay.png" width="16" height="16" alt="" />Clay</li>
-              <li><img src="assets/images/logos/n8n.svg" width="16" height="16" alt="" />n8n</li>
-              <li><img src="assets/images/logos/recruitcrm.png" width="16" height="16" alt="" />RecruitCRM</li>
-              <li><img src="assets/images/logos/smartlead.png" width="16" height="16" alt="" />Smartlead</li>
-              <li><img src="assets/images/logos/googlesheets.svg" width="16" height="16" alt="" />Google Sheets</li>
-              <li><img src="assets/images/logos/googleworkspace.png" width="16" height="16" alt="" />Google Workspace</li>
-              <li>Google Alerts</li>
-            </ul>
-            <button type="button" class="btn btn-secondary" data-open-modal="modal-tektonic-2">Read the case study</button>
-          </div>
         </article>
 
-        <article class="case">
+        <article class="case case--5">
+          <div class="case-body">
+            <h3>Client onboarding for an accounting firm</h3>
+            <p>Clients waited on each next step, contracts needed chasing, and staff moved people along by hand.</p>
+            <p>Payment and contract status now trigger the next step on their own, across three service tiers in the US and Canada.</p>
+            <p class="case-result"><strong>10 hours</strong> of manual work saved each week.</p>
+            <ul class="tools" aria-label="Built with">
+              <li><img src="assets/images/logos/gohighlevel.png" width="16" height="16" alt="" />GoHighLevel</li>
+              <li><img src="assets/images/logos/stripe.svg" width="16" height="16" alt="" />Stripe</li>
+              <li><img src="assets/images/logos/docusign.png" width="16" height="16" alt="" />DocuSign</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-modal="modal-onboarding" aria-label="Read the case study: Client onboarding for an accounting firm">Read the case study</button>
+          </div>
           <div class="case-media">
             <div class="stat-panel">
               <div><span class="stat-figure">60%</span><span class="stat-label">faster onboarding</span></div>
@@ -248,27 +284,14 @@
               <div><span class="stat-figure">10 hrs</span><span class="stat-label">of manual work saved each week</span></div>
             </div>
           </div>
-          <div class="case-body">
-            <p class="caption">Accounting, US and Canada</p>
-            <h3>Client portal and onboarding automation</h3>
-            <div class="case-copy">
-              <p><span class="lead-in">Problem.</span> Each service tier needed its own onboarding path: contracts, payment, documents and portal access. Done by hand, clients waited on the next step, contracts needed chasing, and staff spent their week moving people between stages.</p>
-              <p><span class="lead-in">What I built.</span> A tier-based onboarding system in GoHighLevel (Silver, Gold, Platinum) connected to Stripe and DocuSign, so payment and contract status trigger the next step on their own. Clients move through payment, contract, onboarding, documents and portal access automatically, in both US and Canadian markets.</p>
-            </div>
-            <ul class="tools" aria-label="Built with">
-              <li><img src="assets/images/logos/gohighlevel.png" width="16" height="16" alt="" />GoHighLevel</li>
-              <li><img src="assets/images/logos/stripe.svg" width="16" height="16" alt="" />Stripe</li>
-              <li><img src="assets/images/logos/docusign.png" width="16" height="16" alt="" />DocuSign</li>
-            </ul>
-            <button type="button" class="btn btn-secondary" data-open-modal="modal-onboarding">Read the case study</button>
-          </div>
         </article>
+        </div>
 
         <h3 class="builds-title">Smaller builds</h3>
         <div class="builds">
           <div class="build">
-            <p class="caption">Real estate</p>
             <h4>AI lead qualification and booking</h4>
+            <p class="build-for">Real estate</p>
             <p><span class="lead-in">Problem.</span> Website visitors needed engaging and qualifying without someone answering every enquiry by hand.</p>
             <p><span class="lead-in">Built.</span> A GoHighLevel and AI system that asks qualification questions, reads intent and routes each prospect to the right next step, tracked through New Lead, Cold Nurture, Warm, Hot, Call Booked and Won/Lost.</p>
             <p class="result">the client reported a 32% increase in revenue.</p>
@@ -279,8 +302,8 @@
           </div>
 
           <div class="build">
-            <p class="caption">Beauty salon</p>
             <h4>Booking system for 92 services</h4>
+            <p class="build-for">Beauty salon</p>
             <p><span class="lead-in">Problem.</span> A long service menu needed its own booking paths, and inactive customers needed bringing back.</p>
             <p><span class="lead-in">Built.</span> 92 service-specific calendars tied to automated customer journeys. Customers enter 30, 90 or 180-day SMS and email reactivation campaigns based on their activity.</p>
             <p class="result">booking and reactivation covering the whole service catalogue.</p>
@@ -291,8 +314,8 @@
           </div>
 
           <div class="build">
-            <p class="caption">Self-storage</p>
             <h4>Lead capture, sales funnel and AI nurture</h4>
+            <p class="build-for">Self-storage</p>
             <p><span class="lead-in">Problem.</span> Enquiries, quotes and follow-up were handled loosely, and prospects stalled.</p>
             <p><span class="lead-in">Built.</span> A GoHighLevel funnel with a quote form, AI chat, CRM pipeline and automated nurture. New enquiries are captured, qualified and routed, with follow-up driven by each prospect’s activity and stage.</p>
             <p class="result">one connected path from enquiry to automated follow-up.</p>
@@ -303,8 +326,8 @@
           </div>
 
           <div class="build">
-            <p class="caption">Recruiting</p>
             <h4>Automated outbound and CRM infrastructure</h4>
+            <p class="build-for">Recruiting</p>
             <p><span class="lead-in">Problem.</span> Prospecting, outreach and CRM data lived in separate systems with no reliable link between them.</p>
             <p><span class="lead-in">Built.</span> Enrichment, n8n, Smartlead and RecruitCRM joined into one workflow. A prospect only enters outreach once their CRM record exists, and replies, bounces and unsubscribes update the CRM stage automatically.</p>
             <p class="result">RecruitCRM as the source of truth across prospecting, outbound and the client lifecycle.</p>
@@ -318,14 +341,93 @@
       </div>
     </section>
 
+    <!-- Process -->
+    <section id="process" class="section process-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">How a build runs</h2>
+          <p class="section-intro">Each stage feeds the next, the same way the finished system will.</p>
+        </div>
+
+        <div class="route" id="route"><div class="route-line" aria-hidden="true"><span></span><i></i></div>
+        <ol class="process">
+          <li class="process-step">
+            <h3>Strategy</h3>
+            <p>Define your ICP, target market, customer journey, buying signals and conversion process.</p>
+          </li>
+          <li class="process-step">
+            <h3>Data</h3>
+            <p>Build the prospecting, research and enrichment layer that gives the system what it needs to know.</p>
+          </li>
+          <li class="process-step">
+            <h3>Funnel</h3>
+            <p>Landing pages, forms, qualification, calendars, CRM stages and nurture journeys that turn interest into opportunities.</p>
+          </li>
+          <li class="process-step">
+            <h3>Outreach</h3>
+            <p>Put qualified prospects on the right channel, with the messaging, personalisation, sequences and follow-ups.</p>
+          </li>
+          <li class="process-step">
+            <h3>Automation</h3>
+            <p>Connect it all with n8n, APIs, webhooks, Zapier or Make so it keeps moving without manual work.</p>
+          </li>
+        </ol></div>
+
+        <p class="process-result">The result is one marketing and sales system that runs from lead generation through to conversion.</p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section services-section">
+      <div class="container services-grid">
+        <div class="services-aside">
+          <h2 class="section-title">What I build</h2>
+          <p class="section-intro">Seven kinds of work, usually combined into one system.</p>
+          <p class="approach">Anyone can connect two apps. The real work is deciding what should happen before that connection, what happens after, and why. Strategy first, technology second.</p>
+          <a href="#contact" class="btn btn-secondary">Tell me what you need built</a>
+        </div>
+
+        <div>
+          <details class="service" name="services" open>
+            <summary><h3>Marketing automation</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>Automated systems that capture leads, segment them, nurture them and move them toward conversion: email automation, nurture and reactivation campaigns, appointment reminders, customer journeys, CRM workflows and AI follow-up. Leads keep moving even when nobody on your team is following up by hand.</p>
+          </details>
+          <details class="service" name="services">
+            <summary><h3>Sales funnels</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>Funnels that turn traffic and prospects into enquiries, appointments and opportunities. In GoHighLevel and other CRMs I build the landing pages, forms, surveys, booking, qualification flows, pipelines and follow-up, and every part connects to what happens after the lead converts.</p>
+          </details>
+          <details class="service" name="services">
+            <summary><h3>Lead generation and GTM</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>Working out who you should target and how to reach them: ICPs, market segments, target accounts, buying signals, prospect research and repeatable lead-generation systems. The aim is better-fit leads that can become revenue, not simply more of them.</p>
+          </details>
+          <details class="service" name="services">
+            <summary><h3>Outbound and cold email</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>Outbound built from the infrastructure up: domains and mailboxes, SPF, DKIM and DMARC, deliverability and warm-up, then sourcing, enrichment, personalisation, sequences and follow-up. I work in Clay, Apollo, Smartlead and Instantly to generate conversations and meetings.</p>
+          </details>
+          <details class="service" name="services">
+            <summary><h3>CRM and sales automation</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>A CRM should tell your team what is happening and what needs to happen next. I organise it around your actual sales process: pipelines, stages, routing, scoring, follow-ups, appointment workflows, nurture, reporting and lifecycle automation, in GoHighLevel, HubSpot, Zoho and RecruitCRM.</p>
+          </details>
+          <details class="service" name="services">
+            <summary><h3>AI in sales and marketing</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>Workflows for AI prospect research, personalised cold email copy, lead qualification, website chat, conversational and voice agents, data processing and lead routing. The AI is connected to the workflow, so it can act on what it finds.</p>
+          </details>
+          <details class="service" name="services">
+            <summary><h3>Integrations</h3><span class="plus" aria-hidden="true"></span></summary>
+            <p>With n8n, Zapier, Make, APIs and webhooks I connect your CRM, outreach platforms, enrichment tools, forms, calendars and other systems. When something happens in one tool, the next step happens in the next one.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Reviews -->
-    <section id="reviews" class="section">
+    <section id="reviews" class="section section--surface">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">What clients say</h2>
         </div>
 
-        <figure class="review-feature">
+        <figure class="review-feature" id="inkquote">
           <blockquote>
             <p>“Stephen built out the core of our Clay prospecting engine and did a great job. He took a detailed brief, pushed back sensibly where scope went beyond what we’d agreed rather than just building past it, and delivered a clean, well-structured setup that does exactly what we needed. Communication was clear and consistent throughout, and he documented everything with a full walkthrough so the team can run it without him. Straightforward to work with, honest, and genuinely knows his stuff. We’ve already taken him on for the next phase, which says it all. Highly recommend.”</p>
           </blockquote>
@@ -355,122 +457,6 @@
               <div class="review-role">Ecommerce owner</div>
             </figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="section section--surface">
-      <div class="container services-grid">
-        <div class="services-aside">
-          <h2 class="section-title">What I build</h2>
-          <p class="section-intro">Seven kinds of work, usually combined into one system.</p>
-          <p class="approach">Anyone can connect two apps. The real work is deciding what should happen before that connection, what happens after, and why. Strategy first, technology second.</p>
-          <a href="#contact" class="btn btn-secondary">Tell me what you need built</a>
-        </div>
-
-        <div>
-          <div class="service">
-            <h3>Marketing automation</h3>
-            <p>Automated systems that capture leads, segment them, nurture them and move them toward conversion: email automation, nurture and reactivation campaigns, appointment reminders, customer journeys, CRM workflows and AI follow-up. Leads keep moving even when nobody on your team is following up by hand.</p>
-          </div>
-          <div class="service">
-            <h3>Sales funnels</h3>
-            <p>Funnels that turn traffic and prospects into enquiries, appointments and opportunities. In GoHighLevel and other CRMs I build the landing pages, forms, surveys, booking, qualification flows, pipelines and follow-up, and every part connects to what happens after the lead converts.</p>
-          </div>
-          <div class="service">
-            <h3>Lead generation and GTM</h3>
-            <p>Working out who you should target and how to reach them: ICPs, market segments, target accounts, buying signals, prospect research and repeatable lead-generation systems. The aim is better-fit leads that can become revenue, not simply more of them.</p>
-          </div>
-          <div class="service">
-            <h3>Outbound and cold email</h3>
-            <p>Outbound built from the infrastructure up: domains and mailboxes, SPF, DKIM and DMARC, deliverability and warm-up, then sourcing, enrichment, personalisation, sequences and follow-up. I work in Clay, Apollo, Smartlead and Instantly to generate conversations and meetings.</p>
-          </div>
-          <div class="service">
-            <h3>CRM and sales automation</h3>
-            <p>A CRM should tell your team what is happening and what needs to happen next. I organise it around your actual sales process: pipelines, stages, routing, scoring, follow-ups, appointment workflows, nurture, reporting and lifecycle automation, in GoHighLevel, HubSpot, Zoho and RecruitCRM.</p>
-          </div>
-          <div class="service">
-            <h3>AI in sales and marketing</h3>
-            <p>Workflows for AI prospect research, personalised cold email copy, lead qualification, website chat, conversational and voice agents, data processing and lead routing. The AI is connected to the workflow, so it can act on what it finds.</p>
-          </div>
-          <div class="service">
-            <h3>Integrations</h3>
-            <p>With n8n, Zapier, Make, APIs and webhooks I connect your CRM, outreach platforms, enrichment tools, forms, calendars and other systems. When something happens in one tool, the next step happens in the next one.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Process -->
-    <section id="process" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">How a build runs</h2>
-          <p class="section-intro">Each stage feeds the next, the same way the finished system will.</p>
-        </div>
-
-        <ol class="process">
-          <li class="process-step">
-            <h3>Strategy</h3>
-            <p>Define your ICP, target market, customer journey, buying signals and conversion process.</p>
-          </li>
-          <li class="process-step">
-            <h3>Data</h3>
-            <p>Build the prospecting, research and enrichment layer that gives the system what it needs to know.</p>
-          </li>
-          <li class="process-step">
-            <h3>Funnel</h3>
-            <p>Landing pages, forms, qualification, calendars, CRM stages and nurture journeys that turn interest into opportunities.</p>
-          </li>
-          <li class="process-step">
-            <h3>Outreach</h3>
-            <p>Put qualified prospects on the right channel, with the messaging, personalisation, sequences and follow-ups.</p>
-          </li>
-          <li class="process-step">
-            <h3>Automation</h3>
-            <p>Connect it all with n8n, APIs, webhooks, Zapier or Make so it keeps moving without manual work.</p>
-          </li>
-        </ol>
-
-        <p class="process-result">The result is one marketing and sales system that runs from lead generation through to conversion.</p>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section section--surface">
-      <div class="container about-grid">
-        <div>
-          <h2 class="section-title">About me</h2>
-          <img class="about-photo" src="assets/images/EkvkGUKz.jpg" width="617" height="1000" loading="lazy" alt="Stephen Ojo" />
-        </div>
-
-        <div>
-          <div class="about-body">
-            <p>I’m Stephen Ojo, a GTM engineer and marketing automation specialist. I work where marketing strategy meets technical execution.</p>
-            <p>You don’t need another disconnected automation. You need a system that takes a prospect from first touch to customer. I combine GTM strategy, lead generation, sales funnels, CRM systems, outbound, AI and workflow automation to build that system.</p>
-            <p>The automation is only there to support the system, so I build the system first.</p>
-          </div>
-
-          <h3 class="fit-title">Who I work with</h3>
-          <div class="fit">
-            <div>
-              <h4>B2B startups</h4>
-              <p>You’re building your GTM motion and need infrastructure for outbound, lead generation and sales.</p>
-            </div>
-            <div>
-              <h4>Founders</h4>
-              <p>You want a repeatable acquisition system without managing every lead and follow-up yourself.</p>
-            </div>
-            <div>
-              <h4>Sales and RevOps teams</h4>
-              <p>Your tools are growing faster than your processes, and your CRM, data and automation need connecting properly.</p>
-            </div>
-            <div>
-              <h4>Marketing and sales agencies</h4>
-              <p>You need GoHighLevel funnels, CRM automation and repeatable systems you can deploy for clients.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -600,7 +586,7 @@
     </section>
 
     <!-- Stack -->
-    <section id="stack" class="section section--surface">
+    <section id="stack" class="section ">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">The tools I work in</h2>
@@ -671,8 +657,45 @@
       </div>
     </section>
 
+    <!-- About -->
+    <section id="about" class="section ">
+      <div class="container about-grid">
+        <div>
+          <img class="about-photo" src="assets/images/EkvkGUKz.jpg" width="617" height="1000" loading="lazy" alt="Stephen Ojo" />
+        </div>
+
+        <div>
+          <h2 class="section-title">I build the system first, then automate it</h2>
+          <div class="about-body">
+            <p>I’m Stephen Ojo, a GTM engineer and marketing automation specialist. I work where marketing strategy meets technical execution.</p>
+            <p>You don’t need another disconnected automation. You need a system that takes a prospect from first touch to customer. I combine GTM strategy, lead generation, sales funnels, CRM systems, outbound, AI and workflow automation to build that system.</p>
+          </div>
+
+          <h3 class="fit-title">Who I work with</h3>
+          <div class="fit">
+            <div>
+              <h4>B2B startups</h4>
+              <p>You’re building your GTM motion and need infrastructure for outbound, lead generation and sales.</p>
+            </div>
+            <div>
+              <h4>Founders</h4>
+              <p>You want a repeatable acquisition system without managing every lead and follow-up yourself.</p>
+            </div>
+            <div>
+              <h4>Sales and RevOps teams</h4>
+              <p>Your tools are growing faster than your processes, and your CRM, data and automation need connecting properly.</p>
+            </div>
+            <div>
+              <h4>Marketing and sales agencies</h4>
+              <p>You need GoHighLevel funnels, CRM automation and repeatable systems you can deploy for clients.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
-    <section id="contact" class="section">
+    <section id="contact" class="section contact-section">
       <div class="container contact-grid">
         <div>
           <h2 class="section-title">Your marketing and sales should work as one system.</h2>
@@ -732,8 +755,8 @@
 
         <div class="media">
           <div class="media-frame">
-            <img src="assets/images/work/ai-edge-home.png" width="1920" height="6265" loading="lazy" alt="AI Edge funnel home page" class="is-active" />
-            <img src="assets/images/work/ai-edge-training.png" width="1920" height="6713" loading="lazy" alt="AI Edge page titled ‘Why most AI training fails’" />
+            <img src="assets/images/work/ai-edge-home.webp" width="1200" height="3916" loading="lazy" alt="AI Edge funnel home page" class="is-active" />
+            <img src="assets/images/work/ai-edge-training.webp" width="1200" height="4196" loading="lazy" alt="AI Edge page titled ‘Why most AI training fails’" />
           </div>
           <div class="media-controls">
             <button type="button" class="media-btn" data-media="prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -759,7 +782,7 @@
         <p>A complete, launch-ready funnel covering positioning, trust-building and lead capture in one build, taken from brief to live page with no outside developer or designer.</p>
 
         <h3>Full walkthrough</h3>
-        <video controls preload="metadata" poster="assets/images/work/ai-edge-home.png" width="1920" height="1080">
+        <video controls preload="metadata" poster="assets/images/work/ai-edge-home.webp" width="1920" height="1080">
           <source src="assets/images/work/ai-edge-walkthrough.mp4" type="video/mp4" />
         </video>
       </div>
@@ -1034,14 +1057,15 @@
     <div class="bottom-nav-inner">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
       <a href="#reviews">Reviews</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="https://calendly.com/officialstephenojo/30min" target="_blank" rel="noopener" class="bottom-nav-cta">Book a call</a>
     </div>
   </nav>
 
   <script src="js/main.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>
