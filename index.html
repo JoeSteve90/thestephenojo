@@ -30,6 +30,13 @@
         var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        // Name intro: once per visit, and never over a shared link to a section or case study
+        if (document.documentElement.classList.contains('motion') && !location.hash && !sessionStorage.getItem('intro')) {
+          sessionStorage.setItem('intro', '1');
+          document.documentElement.classList.add('intro');
+          // If js/motion.js never arrives, show the page anyway
+          window.introFailsafe = setTimeout(function () { document.documentElement.classList.remove('intro'); }, 5000);
+        }
       } catch (e) {}
     })();
   </script>
@@ -37,6 +44,12 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Name intro. Òjó is sung do-mi: low, then high. js/motion.js moves it into the logo. -->
+  <div class="intro-screen" id="intro" aria-hidden="true">
+    <div class="intro-bg"></div>
+    <p class="intro-name" lang="yo">Stephen <span class="tone tone--do"><span>O</span><span class="tone-mark">Ò</span></span>j<span class="tone tone--mi"><span>o</span><span class="tone-mark">ó</span></span></p>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -69,7 +82,7 @@
         <div class="hero-top">
           <div class="hero-copy">
             <h1><span class="line"><span>I build the system</span></span> <span class="line"><span>that turns cold leads</span></span> <span class="line"><span>into booked calls.</span></span></h1>
-            <p class="hero-lede">I’m Stephen Ojo, a GTM engineer. I connect lead generation, outbound, CRM and AI, so prospects move to the next step without anyone pushing them there.</p>
+            <p class="hero-lede">I’m Stephen Ojo, a GTM engineer and marketing automation expert. I connect lead generation, outbound, CRM and AI, so prospects move to the next step without anyone pushing them there.</p>
             <div class="btn-row">
               <a href="https://calendly.com/officialstephenojo/30min" target="_blank" rel="noopener" class="btn btn-primary">Book a 30-minute call</a>
               <a href="#work" class="btn btn-secondary">See what I’ve built</a>

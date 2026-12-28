@@ -697,6 +697,32 @@ p, li { text-wrap: pretty; }
 .nav { position: relative; }
 .nav-dot { position: absolute; bottom: 12px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0; transition: transform 400ms var(--ease), opacity 200ms; pointer-events: none; }
 
+/* ---------- Name intro (first page of a visit) ---------- */
+.intro-screen { display: none; }
+.intro .intro-screen { display: grid; place-items: center; position: fixed; inset: 0; z-index: 300; overflow: hidden; }
+.intro-bg { position: absolute; inset: 0; background: var(--bg); }
+.intro-name { position: relative; font-size: min(15vw, 11.5rem); font-weight: 800; line-height: 1.5; letter-spacing: -0.045em; white-space: nowrap; transform-origin: 0 0; opacity: 0; }
+.intro-play .intro-name { opacity: 1; animation: intro-name 600ms var(--ease); }
+@keyframes intro-name { from { opacity: 0; transform: translateY(0.25em); } }
+/* The accented letter sits exactly over the plain one, cut down to its mark */
+.tone { display: inline-grid; }
+.tone > span { grid-area: 1 / 1; }
+.tone-mark { opacity: 0; }
+.tone--do .tone-mark { clip-path: inset(-0.5em -0.5em 1.24em -0.5em); }
+.tone--mi .tone-mark { clip-path: inset(-0.5em -0.5em 1.055em -0.5em); }
+.intro-play .tone--do { animation: sing-do 480ms var(--ease) 650ms; }
+.intro-play .tone--mi { animation: sing-mi 480ms var(--ease) 1000ms; }
+.intro-play .tone--do .tone-mark { animation: mark-do 300ms var(--ease) 650ms both; }
+.intro-play .tone--mi .tone-mark { animation: mark-mi 300ms var(--ease) 1000ms both; }
+@keyframes sing-do { 45% { transform: translateY(0.09em); } }
+@keyframes sing-mi { 45% { transform: translateY(-0.12em); } }
+@keyframes mark-do { from { opacity: 0; transform: translate(-0.16em, -0.12em); } to { opacity: 1; transform: none; } }
+@keyframes mark-mi { from { opacity: 0; transform: translate(-0.12em, 0.08em); } to { opacity: 1; transform: none; } }
+/* The hero waits for the name to leave */
+.intro:not(.intro-leaving) .hero h1 .line > span,
+.intro:not(.intro-leaving) .scene .track path { animation-play-state: paused; }
+.intro .logo { opacity: 0; }
+
 /* ---------- Hero ---------- */
 .hero { padding: var(--s-4); }
 .hero-panel { position: relative; background: var(--raised); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; padding: var(--s-7) 0 var(--s-5); }

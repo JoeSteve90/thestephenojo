@@ -27,6 +27,38 @@
 
   if (!motion) { [1, 6, 11, 14].forEach((i) => cells[i] && cells[i].classList.add('is-booked')); return; }
 
+  /* ---------- Name intro ---------- */
+  const root = document.documentElement;
+  let heroReady = Promise.resolve();
+  if (root.classList.contains('intro')) heroReady = new Promise((ready) => {
+    clearTimeout(window.introFailsafe);
+    const name = $('#intro .intro-name'), bg = $('#intro .intro-bg'), logo = $('.logo');
+    const inputs = ['pointerdown', 'wheel', 'touchmove', 'keydown'];
+    let left = false;
+    function leave() {
+      if (left) return;
+      left = true;
+      inputs.forEach((t) => removeEventListener(t, leave));
+      root.classList.add('intro-leaving');
+      ready();
+      // Shrink the name until it sits exactly on the logo
+      const a = name.getBoundingClientRect(), b = logo.getBoundingClientRect(), k = b.width / a.width;
+      const x = b.left - a.left, y = b.top + b.height / 2 - (a.top + a.height * k / 2);
+      const timing = { duration: 800, easing: 'cubic-bezier(0.6, 0, 0.1, 1)', fill: 'forwards' };
+      bg.animate({ clipPath: ['inset(0 0 0 0)', 'inset(0 0 100% 0)'] }, timing);
+      name.animate({ transform: ['none', `translate(${x}px, ${y}px) scale(${k})`] }, timing).onfinish = () => {
+        root.classList.remove('intro', 'intro-play', 'intro-leaving');
+      };
+    }
+    // Anyone who clicks, scrolls or types goes straight to the page
+    inputs.forEach((t) => addEventListener(t, leave, { passive: true }));
+    const font = document.fonts ? document.fonts.load('800 1em Overpass', 'Òó').catch(() => {}) : null;
+    Promise.race([font, new Promise((r) => setTimeout(r, 800))]).then(() => {
+      root.classList.add('intro-play');
+      setTimeout(leave, 1900);
+    });
+  });
+
   /* ---------- Reveals ---------- */
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
@@ -238,7 +270,7 @@
     update();
   });
   document.addEventListener('visibilitychange', update);
-  setTimeout(() => {
+  heroReady.then(() => setTimeout(() => {
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; update(); }).observe($('.hero-panel'));
-  }, 900); // let the track finish drawing first
+  }, 900)); // let the track finish drawing first
 })();
