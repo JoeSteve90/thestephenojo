@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page not found, Stephen Ojo</title>
   <meta name="description" content="This page could not be found." />
-  <meta name="theme-color" content="#EEF3F7" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0B1424" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#EEF3F7" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('theme');
-        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var theme = stored === 'dark' ? 'dark' : 'light'; // light unless the visitor chose dark
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
     })();
@@ -39,7 +38,7 @@
 
       <a href="https://calendly.com/officialstephenojo/30min" target="_blank" rel="noopener" class="btn btn-primary nav-cta">Book a call</a>
 
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Dark theme" aria-pressed="false">
+      <button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false">
         <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
       </button>
@@ -71,9 +70,11 @@
     <div class="bottom-nav-inner">
       <a href="/index.html">Home</a>
       <a href="/index.html#work">Work</a>
-      <a href="/index.html#services">Services</a>
-      <a href="/index.html#about">About</a>
       <a href="/index.html#contact">Contact</a>
+      <button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+        <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
+      </button>
       <a href="https://calendly.com/officialstephenojo/30min" target="_blank" rel="noopener" class="bottom-nav-cta">Book a call</a>
     </div>
   </nav>

@@ -933,7 +933,7 @@ p, li { text-wrap: pretty; }
 }
 
 @media (max-width: 860px) {
-  .nav-links, .nav-cta { display: none; }
+  .nav-links, .nav-cta, .nav-dot, .nav .theme-toggle { display: none; } /* the bottom bar has these */
   :root { --header-h: 64px; }
   body { padding-bottom: 64px; }
 
@@ -946,21 +946,17 @@ p, li { text-wrap: pretty; }
     z-index: 100;
     background: var(--bg);
     box-shadow: 0 -1px 0 var(--line);
-    overflow-x: auto;
-    scrollbar-width: none;
   }
-  .bottom-nav::-webkit-scrollbar { display: none; }
-  .bottom-nav-inner {
-    display: flex;
-    gap: var(--s-1);
-    padding: var(--s-2) var(--s-3);
-    min-width: max-content;
-  }
+  /* Everything fits on screen at once, down to 320px */
+  .bottom-nav-inner { display: flex; gap: var(--s-1); padding: var(--s-2); }
+  .bottom-nav .theme-toggle { flex: none; height: 48px; }
   .bottom-nav a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 var(--s-3);
+    justify-content: center;
+    flex: 1 1 auto;
+    min-height: 48px;
+    padding: 0 2px;
     font-size: 0.9375rem;
     color: var(--text-muted);
     text-decoration: none;
@@ -968,7 +964,7 @@ p, li { text-wrap: pretty; }
     white-space: nowrap;
   }
   .bottom-nav a[aria-current] { color: var(--text); text-decoration: underline; text-underline-offset: 0.35em; }
-  .bottom-nav a.bottom-nav-cta { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .bottom-nav a.bottom-nav-cta { background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 0 var(--s-2); }
 }
 
 @media (max-width: 720px) {

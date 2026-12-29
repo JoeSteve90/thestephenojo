@@ -22,7 +22,8 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html 404.html favicon.svg dist/
-          cp -R assets blog css js admin dist/
+          # The blog is switched off. To bring it back, add blog to this list.
+          cp -R assets css js admin dist/
           cp _routes.json dist/
           rm -f 'dist/assets/images/work/Screenshot 2026-09-19 002715.png' dist/assets/images/logos/googlealerts.png
       - name: Deploy to Cloudflare Pages

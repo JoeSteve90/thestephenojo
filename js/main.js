@@ -2,23 +2,23 @@ const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ---------- Theme ---------- */
-const themeToggle = document.getElementById('themeToggle');
+// One switch in the header, one in the phone bar: they stay in step
+const themeToggles = document.querySelectorAll('.theme-toggle');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
-function syncThemeToggle() {
-  if (!themeToggle) return;
+function syncTheme() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggles.forEach((btn) => btn.setAttribute('aria-pressed', String(isDark)));
+  if (themeColor) themeColor.content = isDark ? '#0B1424' : '#EEF3F7'; // browser bar on phones
 }
 
-if (themeToggle) {
-  syncThemeToggle();
-  themeToggle.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    syncThemeToggle();
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
-}
+syncTheme();
+themeToggles.forEach((btn) => btn.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  syncTheme();
+  try { localStorage.setItem('theme', next); } catch (e) {}
+}));
 
 /* ---------- Current section in nav ---------- */
 const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .bottom-nav a[href^="#"]'));

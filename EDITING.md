@@ -9,6 +9,6 @@ The website is hosted on Cloudflare Pages. This repository holds its files. Chan
 3. Select **Commit changes**, enter a short description and commit directly to `main`.
 4. Open the repository's **Actions** tab and wait for **Deploy portfolio to Cloudflare Pages** to finish. Refresh https://www.thestephenojo.com/ to see your change.
 
-The site styles are in `css/style.css`, scripts are in `js/main.js`, and blog pages are in `blog/`. Upload or replace images in `assets/images/`; keep filenames and file paths consistent with the HTML. The blog posts currently contain draft placeholders.
+The site styles are in `css/style.css`, scripts are in `js/main.js`, and blog pages are in `blog/`. Upload or replace images in `assets/images/`; keep filenames and file paths consistent with the HTML. The blog is switched off for now: its files stay here but are not published. To bring it back, add `blog` to the `cp -R` line in `.github/workflows/deploy.yml`.
 
 Avoid putting passwords or API keys in repository files. If a deployment fails, the **Actions** tab shows its status and logs.
